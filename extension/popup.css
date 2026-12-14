@@ -1,0 +1,295 @@
+/* Safe Browsing Extension - Modern Cybersecurity UI */
+/* Professional dark navy and blue theme with subtle gradients */
+
+:root {
+  --navy: #1a237e;
+  --dark-navy: #0d132a;
+  --medium-blue: #283593;
+  --accent-blue: #1565c0;
+  --light-blue: #e3f2fd;
+  --green-safe: #4caf50;
+  --red-danger: #e53935;
+  --yellow-warning: #f9a825;
+  --text-primary: #ffffff;
+  --text-secondary: #b0bec5;
+  --border-color: #37474f;
+  --error-red: #ff5252;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--navy);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 20px;
+  min-width: 280px;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.container {
+  background: linear-gradient(135deg, var(--dark-navy), var(--navy));
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  width: 100%;
+}
+
+.icon-wrapper {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shield-icon {
+  width: 32px;
+  height: 32px;
+  fill: var(--light-blue);
+}
+
+h2 {
+  margin: 8px 0 4px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.scan-section {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.url-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.url-input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--medium-blue);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.url-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--light-blue);
+}
+
+.scan-btn {
+  width: 100%;
+  padding: 12px 24px;
+  background-color: var(--accent-blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background-color 0.3s;
+}
+
+.scan-btn:hover:not(:disabled) { background-color: var(--medium-blue); }
+.scan-btn:active:not(:disabled) { background-color: var(--medium-blue); }
+.scan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.scan-btn.secondary {
+  background-color: var(--dark-navy);
+  margin-left: 12px;
+}
+
+.secondary:hover:not(:disabled) { background-color: var(--medium-blue); }
+
+.result-area {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.result-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.result-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.result-detail {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+  min-height: 1.2em;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.safe .result-area {
+  background-color: rgba(76, 175, 80, 0.15);
+  border: 1px solid var(--green-safe);
+}
+.safe .result-icon {
+  fill: var(--green-safe);
+}
+.threat .result-area {
+  background-color: rgba(229, 57, 53, 0.15);
+  border: 1px solid var(--red-danger);
+}
+.threat .result-icon {
+  fill: var(--red-danger);
+}
+.error .result-area {
+  background-color: rgba(249, 168, 37, 0.15);
+  border: 1px solid var(--yellow-warning);
+}
+.error .result-icon {
+  fill: var(--yellow-warning);
+}
+
+.url-display {
+  font-family: "Courier New", monospace;
+  background-color: var(--medium-blue);
+  color: var(--light-blue);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  word-break: break-all;
+  margin-top: 8px;
+  display: block;
+  text-align: center;
+}
+
+.scan-btn .spinner-spin { display: none; }
+.scan-btn.loading .btn-text { display: none; }
+.scan-btn.loading .spinner-spin { display: inline; }
+
+.history-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.history-list { list-style: none; padding: 0; margin: 0; }
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.history-item:hover { background-color: rgba(255, 255, 255, 0.05); }
+
+.history-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.history-url {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  color: var(--light-blue);
+  flex-grow: 1;
+  word-break: break-all;
+}
+
+.history-status {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-right: 8px;
+}
+
+.history-message {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-grow: 1;
+  word-break: break-all;
+}
+
+@media (max-width: 300px) {
+  .container { padding: 16px; }
+  .scan-section { margin-bottom: 16px; }
+  .history-header { flex-direction: column; align-items: flex-start; }
+  .clear-btn { margin-left: 12px; }
+}

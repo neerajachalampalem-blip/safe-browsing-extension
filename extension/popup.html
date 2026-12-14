@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Safe Browsing Extension</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Extension Icon -->
+    <div class="icon-wrapper">
+      <svg class="shield-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2Zm-2 5.5 5 4.55V10h2v4.06l-3.08 2.81L14 18l4-3.85V15.5l-5-4.55V7.06l5-4.55Z"/>
+      </svg>
+    </div>
+
+    <h2>Safe Browsing</h2>
+    <p class="subtitle">Protecting you from unsafe websites</p>
+
+    <!-- Manual URL Scan Section -->
+    <div class="scan-section">
+      <label for="url-input" class="url-label">Enter URL to scan:</label>
+      <input type="url" id="url-input" placeholder="https://example.com" class="url-input" required />
+      <div class="button-group">
+        <button id="scan-btn" class="scan-btn">Scan URL</button>
+        <button id="scan-tab-btn" class="scan-btn secondary">Scan Current Tab</button>
+      </div>
+    </div>
+
+    <!-- Result Area -->
+    <div id="result-area" class="result-area">
+      <!-- Result will be injected here -->
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading-state" style="display: none;">
+      <div class="spinner"></div>
+      <span>Scanning...</span>
+    </div>
+
+    <!-- Scan History Section -->
+    <div class="history-section">
+      <div class="history-header">
+        <h3 class="history-title">Scan History</h3>
+        <button id="clear-history-btn" class="clear-btn">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <!-- History items will be injected here -->
+      </ul>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
