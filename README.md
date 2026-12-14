@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Safe Browsing Chrome Extension
 
 A professional Chrome Extension that uses the Google Safe Browsing API v4 to identify potentially dangerous websites. Integrates with a secure Flask backend to keep your API key hidden from the extension.
